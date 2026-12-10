@@ -1,0 +1,6 @@
+name = "HageleTraceSOS"
+defaultTargets = ["HageleTraceSOS"]
+
+[[lean_lib]]
+name = "HageleTraceSOS"
+moreLeanArgs = ["-DwarningAsError=true"]

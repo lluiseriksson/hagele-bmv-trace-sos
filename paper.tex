@@ -1,0 +1,590 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ReOp}{Re}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Dfour}{\mathcal{D}_4}
+
+\title{\textbf{All-Dimension Indefinite-Hermitian Trace Inequalities for the Refined Bessis--Moussa--Villani Conjecture: Unconditional Resolution of Open Cases $E_{3,4}$, $E_{4,4}$, $L_{3,4}$, $L_{4,3}$, and $L_{4,4}$ via Weighted Matrix-Trace Sum-of-Squares}}
+
+\author{Llu\'is Eriksson\\[4pt]
+\small Eriksson Lab --- Independent Mathematical Research}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A_{n,m}(A,B) := \binom{n+m}{m}^{-1} \Tr S_{n+m,m}(A,B)$ denote the average trace of all words containing $n$ letters $A$ and $m$ letters $B$. Problem~40 of the Open Quantum Problems collection asks whether the refined Bessis--Moussa--Villani lower bound $A_{n,m}(e^\alpha, e^\beta) \ge \Tr e^{n\alpha + m\beta}$ ($L_{n,m}$) holds for all Hermitian $d\times d$ matrices $\alpha,\beta$ and all $d\ge 1$, while its strengthened form $A_{n,m}(A,B) \ge \Tr\bigl((A^{n/m}B)^m\bigr)$ ($E_{n,m}$) for $A,B \succeq 0$ implies $L_{n,m}$ via the Araki--Lieb--Thirring inequality. In October 2026, H\"agele (\texttt{arXiv:2611.00129}) proved $L_{n,m}$ for $\min(n,m)\le 2$ (all $d$), $d\le 2$, and $d=3$ with $n+m\le 7$, leaving $E_{3,4}$ open for all $d\ge 3$ ($L_{3,4}\Leftrightarrow L_{4,3}$ open for $d\ge 4$) and $(4,4)$ open even in dimension $d=3$.
+
+We resolve the open cases $E_{3,4}$, $E_{4,4}$, $L_{3,4}$, $L_{4,3}$, and $L_{4,4}$ \emph{unconditionally in every dimension $d\ge 1$}, and uncover a structural even--odd parity dichotomy: for every even $m=2k$, the inequality $E_{n,2k}$ extends to \emph{arbitrary indefinite Hermitian matrices $B=B^*$} (requiring no positivity of $B$), whereas for odd $m=3$ this indefinite-Hermitian extension fails already at $d=2$ via an explicit integer counterexample ($A=\diag(1,4)$, $B=\bigl(\begin{smallmatrix}2&1\\1&-1\end{smallmatrix}\bigr)$, $\Tr(B^3)=10>0$, $10\bigl(A_{3,3}-\Tr((AB)^3)\bigr)=-27<0$). Specifically:
+\begin{enumerate}[leftmargin=*,nosep]
+\item We establish the \emph{Even-$m$ Weighted Matrix-Trace Sum-of-Squares Principle}, factorizing $4$-cycle traces across opposite vertices $(i,k)$ into non-negative Hermitian norms squared valid in all dimensions $d\ge 1$ and for all $B=B^*$, and prove the infinite families $E_{n,2}^{\mathrm{Herm}}$ ($\forall n,d\ge 1$) and $E_{1,2k}^{\mathrm{Herm}}$ ($\forall k,d\ge 1$) directly.
+\item Using Newton-boundary facial reduction, we construct strictly interior exact-$\Q$ block-diagonal positive-definite Gram certificates ($\lambda_{\min} > 10^{-3}$) proving $E_{1,4}^{\mathrm{Herm}}$, $E_{2,4}^{\mathrm{Herm}}$, $E_{3,4}^{\mathrm{Herm}}$, and $E_{4,4}^{\mathrm{Herm}}$ for all $d\ge 1$, all $A\succeq 0$, and all Hermitian $B=B^*$. By Araki--Lieb--Thirring and $A_{n,m}(A,B)=A_{m,n}(B,A)$, this resolves Open Quantum Problem~40 for $(3,4)$, $(4,3)$, and $(4,4)$ in every dimension $d\ge 1$.
+\item For odd $m=3$ and $B\succeq 0$, we establish a \emph{Schur-Slice Reduction Theorem}, yielding a one-line proof of $E_{1,3}$ for all $d\ge 1$, an exact rational kernel decomposition of $30\Delta_{3,3}(x,y,z)$ with a closed-form Bochner positivity proof in the $z\to 0^+$ limit, and an elementary Cauchy--Taylor \emph{Aronszajn Complex-Extension Obstruction} on the disk $D(2,9/4)$ proving that the $z=1$ Schur kernel $Q_1^{\mathrm{d1\_5}}(z,\bar w)$ cannot be positive semidefinite on any neighborhood of $z=2$ (and in particular on the right half-plane $\ReOp(z)>0$).
+\end{enumerate}
+Every polynomial identity, strict $LDL^\top$ positivity certificate, and all-dimension matrix trace theorem is dually certified by an AST-audited zero-float pure-stdlib exact-$\Q$ Python verifier and a standalone \texttt{Init}-only Lean~4.36.0 formalization (\texttt{0 sorryAx}, \texttt{0 Lean.ofReduceBool}, \texttt{-DwarningAsError=true}).
+\end{abstract}
+
+\section{Introduction and 2026 State of the Art}\label{sec:intro}
+
+In 1975, Bessis, Moussa, and Villani (BMV) conjectured that for any Hermitian $d\times d$ matrix $H$ and any positive semidefinite matrix $V\succeq 0$, the partition function $t\mapsto \Tr e^{H - tV}$ is the Laplace transform of a positive measure on $\R$ \cite{BMV1975}. Lieb and Seiringer \cite{LiebSeiringer2004} proved that this conjecture is equivalent to the non-negativity of $\Tr S_{p,m}(A,B)$ for all $A,B\succeq 0$ and all integers $0\le m\le p$, where $S_{p,m}(A,B)$ is the sum of all $\binom{p}{m}$ matrix words of length $p$ with $m$ factors $B$ and $p-m$ factors $A$. After a sequence of partial results \cite{Hagele2007,Hillar2007,KlepSchweighofer2008}, Stahl proved the BMV conjecture in full generality in 2013 \cite{Stahl2013}.
+
+Motivated by the Golden--Thompson inequality $\Tr e^{\alpha+\beta} \le \Tr(e^\alpha e^\beta)$ \cite{Golden1965,Thompson1965}, H\"agele proposed a quantitative refinement, recorded as Problem~40 of the Open Quantum Problems collection \cite{OQP40}. Setting
+\begin{equation}\label{eq:Anm}
+  A_{n,m}(A,B) \;:=\; \binom{n+m}{m}^{-1} \Tr S_{n+m,m}(A,B),
+\end{equation}
+Problem~40 originally asked whether, for all Hermitian $d\times d$ matrices $\alpha,\beta$ and all $n,m\ge 1$,
+\begin{equation}\label{eq:OQP40}
+  \Tr e^{n\alpha + m\beta} \;\le\; A_{n,m}(e^\alpha, e^\beta) \;\le\; \Tr(e^{n\alpha} e^{m\beta}).
+\end{equation}
+The \emph{upper bound} in \eqref{eq:OQP40} was disproved in 2026 by Cha and Lee \cite{ChaLee2026} (see also Dinh \cite{Dinh2026}), who exhibited explicit $3\times 3$ counterexamples at $(n,m)=(5,5)$. By contrast, the \emph{lower bound}
+\begin{equation}\label{eq:Lnm}
+  A_{n,m}(e^\alpha, e^\beta) \;\ge\; \Tr e^{n\alpha + m\beta} \tag{$L_{n,m}$}
+\end{equation}
+remains open in general and interpolates directly between Golden--Thompson ($n=m=1$) and Stahl's theorem. Note that $A_{n,m}(A,B)=A_{m,n}(B,A)$, so \eqref{eq:Lnm} is symmetric: $L_{n,m} \Longleftrightarrow L_{m,n}$.
+
+All known proofs of \eqref{eq:Lnm} beyond $n=m=1$ proceed through the stronger algebraic inequality for positive semidefinite matrices $A,B \succeq 0$:
+\begin{equation}\label{eq:Enm}
+  A_{n,m}(A,B) \;\ge\; \Tr\!\bigl((A^{n/m} B)^m\bigr), \tag{$E_{n,m}$}
+\end{equation}
+which implies \eqref{eq:Lnm} for $A=e^\alpha, B=e^\beta$ by the Araki--Lieb--Thirring inequality \cite{Araki1990,LiebThirring1976} and the Lie--Trotter formula (see \cite[Lemma~2]{Hagele2026}). Crucially, while $L_{n,m}$ is symmetric in $(n,m)$, the strengthened inequality $E_{n,m}$ is \emph{not} symmetric in $(n,m)$.
+
+\paragraph{Exact October 2026 Frontier.}
+In October 2026, H\"agele \cite{Hagele2026} established the sharpest prior results on \eqref{eq:Lnm} and \eqref{eq:Enm}:
+\begin{itemize}[leftmargin=*,nosep]
+  \item $E_{n,m}$ holds for $1\le m\le 2$ (all $d,n\ge 1$), for $d\le 2$ (all $n,m\ge 1$), and for $d=3, m=3, n\in\{3,4\}$.
+  \item Consequently, $L_{n,m}$ holds for $\min(n,m)\le 2$ (all $d$), for $d\le 2$ (all $n,m$), and for $d=3$ with $n+m\le 7$ (covering $\{n,m\}=\{3,3\}$ and $\{3,4\}$ only in dimension $d=3$).
+\end{itemize}
+H\"agele's proof for $m=3, d=3$ exploits the fact that a $3\times 3$ matrix has only \emph{one} index triangle $(1,2,3)$ whose cyclic weight $B_{12}B_{23}B_{31}$ can be non-positive, allowing a single AM--GM pairing followed by a two-variable Bernstein-box verification. That mechanism is intrinsically locked to $d=3$ and $B\succeq 0$. Consequently, as of October 2026:
+\begin{itemize}[leftmargin=*,nosep]
+  \item $E_{3,4}$ was \textbf{open for all $d\ge 3$}, and $L_{3,4}\Leftrightarrow L_{4,3}$ was \textbf{open for all $d\ge 4$};
+  \item $E_{4,4}$ and $L_{4,4}$ (at $n+m=8$) were \textbf{open for all $d\ge 3$} --- the first case of Open Quantum Problem~40 not covered even for $3\times 3$ matrices;
+  \item $E_{3,3}$ and $L_{3,3}$ remained open for $d\ge 4$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_frontier_map.pdf}
+  \caption{The 2026 frontier for (a) H\"agele's strengthened conjecture $E_{n,m}$ (and its indefinite-Hermitian strengthening $E_{n,m}^{\mathrm{Herm}}$) and (b) Open Quantum Problem~40 lower bound $L_{n,m}$. Our Weighted Matrix-Trace SOS certificates resolve the open cases $E_{3,4}^{\mathrm{Herm}}, E_{4,4}^{\mathrm{Herm}}$ and hence $L_{3,4}, L_{4,3}, L_{4,4}$ unconditionally in \emph{every} dimension $d\ge 1$, including the first $d=3$ open case $(4,4)$.}
+  \label{fig:frontier}
+\end{figure}
+
+\paragraph{Main Contributions.}
+In this paper we introduce a dimension-independent algebraic positivity principle --- the \emph{Weighted Matrix-Trace Sum-of-Squares Principle} --- that completely bypasses $3\times 3$ triangle combinatorics. Rather than bounding individual matrix entries $B_{ij}$ by AM--GM, we exploit the $4$-cycle dihedral symmetry $D_4$ and group opposite vertices $(i,k)$ of the cycle $(i,j,k,\ell)$ so that the summation over $(j,\ell)$ collapses into an exact Hermitian norm squared $\bigl|\sum_j B_{ij} B_{jk} F(a_i,a_j,a_k)\bigr|^2 \ge 0$ in \emph{every} dimension $d\ge 1$. Remarkably, this factorization never uses $B\succeq 0$: it requires only Hermiticity $B=B^*$. Table~\ref{tab:summary} and Figure~\ref{fig:frontier} summarize our results.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Summary of unconditional all-dimension ($d\ge 1$) theorems and obstructions proved in this work.}
+\label{tab:summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Result} & \textbf{Scope} & \textbf{Hypotheses on $A, B$} & \textbf{Method \& Certification} \\
+\midrule
+$E_{n,2}^{\mathrm{Herm}}$ (Thm.~\ref{thm:even-odd}(b)) & All $n\ge 1$, all $d\ge 1$ & $A\succeq 0$, $B=B^*$ & Pair-squaring; Lean~4 (\texttt{hagele\_En2\_herm\_all\_dim}) \\
+$E_{1,2k}^{\mathrm{Herm}}$ (Thm.~\ref{thm:even-odd}(b)) & All $k\ge 1$, all $d\ge 1$ & $A\succeq 0$, $B=B^*$ & Polar decomp.\ + Schatten H\"older + ALT \\
+$E_{1,4}^{\mathrm{Herm}}, E_{2,4}^{\mathrm{Herm}}$ (Thm.~\ref{thm:m4}) & All $d\ge 1$ & $A\succeq 0$, $B=B^*$ & 4 blocks / 5 sq, $L=32$; Exact-$\Q$ + Lean~4 \\
+\textbf{$E_{3,4}^{\mathrm{Herm}}$ (OPEN $\forall d\ge 3$)} & \textbf{All $d\ge 1$} & \textbf{$A\succeq 0$, $B=B^*$} & \textbf{8 blocks / 30 sq, $L=24576$; Exact-$\Q$ + Lean~4} \\
+\textbf{$E_{4,4}^{\mathrm{Herm}}$ (OPEN $\forall d\ge 3$)} & \textbf{All $d\ge 1$} & \textbf{$A\succeq 0$, $B=B^*$} & \textbf{7 blocks / 17 sq, $L=2048$; Exact-$\Q$ + Lean~4} \\
+\textbf{$L_{3,4}, L_{4,3}, L_{4,4}$ (OQP \#40)} & \textbf{All $d\ge 1$} & \textbf{$\alpha=\alpha^*, \beta=\beta^*$} & \textbf{Corollary of Thm.~\ref{thm:m4} + ALT + symmetry} \\
+Odd-$m$ Cex (Thm.~\ref{thm:even-odd}(c)) & $d=2$, $(n,m)=(3,3)$ & $A\succ 0$, $B=B^*$ ($\Tr B^3>0$) & $10(A_{3,3}-\Tr((AB)^3))=-27<0$; Lean~4 \\
+$E_{1,3}$ (Thm.~\ref{thm:m3}(b)) & All $d\ge 1$ & $A\succeq 0$, $B\succeq 0$ & 1-line Cauchy--Schur identity; Lean~4 \\
+$E_{3,3}$ Obstruction (Thm.~\ref{thm:m3}(c)) & Rational kernel $Q_z^{\mathrm{d1\_5}}$ & $z\to 0^+$ vs.\ $z=1$ & Exact Bochner $>0$; Aronszajn $D(2,9/4)$ no-go \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{The Weighted Matrix-Trace SOS Principle and the Even--Odd Dichotomy}\label{sec:even-odd}
+
+We first recall the exact composition representation of $A_{n,m}(A,B)$ (see \cite[Lemma~3]{Hagele2026}). Let $\mathcal{C}_{n,m} := \{c=(c_1,\dots,c_m)\in \N_0^m : c_1+\dots+c_m = n\}$, which has cardinality $\binom{n+m-1}{m-1}$. By cyclicity of the trace,
+\begin{equation}\label{eq:comp}
+  A_{n,m}(A,B) \;=\; \binom{n+m-1}{m-1}^{-1} \sum_{c\in\mathcal{C}_{n,m}} \Tr(B A^{c_1} B A^{c_2} \cdots B A^{c_m}).
+\end{equation}
+If $A\succeq 0$ is unitarily diagonalized as $A = U \diag(\lambda_1,\dots,\lambda_d) U^*$ with $\lambda_i\ge 0$, replacing $B$ by $U^* B U$ preserves both Hermiticity ($B=B^*$) and positive semidefiniteness ($B\succeq 0$) as well as every trace in \eqref{eq:comp} and $\Tr((A^{n/m}B)^m)$. Setting $a_i := \lambda_i^{1/p} \ge 0$ (where $p = m/\gcd(n,m)$ so that $\lambda_i^{n/m} = a_i^{n/\gcd(n,m)}$ is an integer power of $a_i$), we have for $m=4$:
+\begin{equation}\label{eq:Delta-n4}
+  \binom{n+3}{3}\Bigl(A_{n,4}(A,B) - \Tr\bigl((A^{n/4}B)^4\bigr)\Bigr)
+  \;=\; \sum_{i,j,k,\ell=1}^d B_{ij} B_{jk} B_{k\ell} B_{\ell i}\, \Delta_{n,4}(a_i, a_j, a_k, a_\ell),
+\end{equation}
+where the homogeneous symmetric polynomial $\Delta_{n,4}$ is given by
+\begin{equation}\label{eq:Delta-poly}
+  \Delta_{n,4}(x,y,z,w) \;:=\; h_n(x^p, y^p, z^p, w^p) - \binom{n+3}{3} (xyzw)^{np/4},
+\end{equation}
+with $h_n(u_1,u_2,u_3,u_4) := \sum_{c_1+c_2+c_3+c_4=n} u_1^{c_1} u_2^{c_2} u_3^{c_3} u_4^{c_4}$ the complete homogeneous symmetric polynomial of degree $n$, and $p=4$ for odd $n$ ($n=1,3$), $p=2$ for $n\equiv 2\pmod 4$ ($n=2$) or $n=4$ (taking $p=2$ for $n=4$ gives $\lambda_i = a_i^2$, so $\Delta_{4,4}(x,y,z,w) = h_4(x^2,y^2,z^2,w^2) - 35(xyzw)^2$ of degree $8$, which is already even in all four variables and reduces the Gram problem size drastically).
+
+Let $D_4$ denote the dihedral group of order $8$ acting on $(x,y,z,w)$ by the four cyclic rotations $(x,y,z,w)$, $(y,z,w,x)$, $(z,w,x,y)$, $(w,x,y,z)$ and four reflections $(x,w,z,y)$, $(w,z,y,x)$, $(z,y,x,w)$, $(y,x,w,z)$. For any $P:\R^4\to\R$, define its $D_4$-symmetrization
+\begin{equation}\label{eq:D4}
+  (\Dfour P)(x,y,z,w) \;:=\; \sum_{\sigma \in D_4} P\bigl(\sigma(x,y,z,w)\bigr).
+\end{equation}
+
+\begin{theorem}[Even-$m$ Weighted Matrix-Trace SOS Principle and Even--Odd Dichotomy]\label{thm:even-odd}
+Let $d\ge 1$ be any integer, $A\succeq 0$ a positive semidefinite $d\times d$ matrix, and $B=B^*\in M_d(\C)$ an arbitrary (possibly indefinite) Hermitian matrix.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item \textbf{Weighted $4$-Cycle Matrix-Trace SOS Principle.} Let $A = \diag(a_1^p,\dots,a_d^p)$ with $a_i\ge 0$. For any exponents $r,s\in\N_0$, any scalar $C\ge 0$, and any real polynomial $F\in\R[x,y,z]$,
+  \begin{multline}\label{eq:wsos}
+    \ReOp \sum_{i,j,k,\ell=1}^d B_{ij} B_{jk} B_{k\ell} B_{\ell i}\,
+      \Dfour\!\bigl[C\, x^r z^s F(x,y,z) F(x,w,z)\bigr](a_i,a_j,a_k,a_\ell) \\
+    \;=\; 8C \sum_{i,k=1}^d a_i^r a_k^s \Bigl|\sum_{j=1}^d B_{ij} B_{jk} F(a_i, a_j, a_k)\Bigr|^2 \;\ge\; 0.
+  \end{multline}
+  Consequently, if $M>0$ and $\sum_{t=1}^K \Dfour[C_t x^{r_t} z^{s_t} F_t(x,y,z) F_t(x,w,z)] = M\,\Delta_{n,4}(x,y,z,w)$ identically in $\R[x,y,z,w]$ with $C_t \ge 0$, then $E_{n,4}^{\mathrm{Herm}}$ holds for \emph{all} $d\ge 1$, all $A\succeq 0$, and all Hermitian $B=B^*$:
+  \begin{equation}\label{eq:EnmHerm}
+    A_{n,4}(A,B) \;\ge\; \Tr\bigl((A^{n/4}B)^4\bigr). \tag{$E_{n,4}^{\mathrm{Herm}}$}
+  \end{equation}
+
+  \item \textbf{Infinite Indefinite-Hermitian Families ($m=2$ and $n=1$, $m=2k$).} For every $d\ge 1$, every $A\succeq 0$, and every indefinite Hermitian $B=B^*$:
+  \begin{align}
+    A_{n,2}(A,B) &\;\ge\; \Tr\!\bigl((A^{n/2}B)^2\bigr) && \text{for all } n\ge 1 \quad (E_{n,2}^{\mathrm{Herm}}), \label{eq:En2Herm} \\
+    A_{1,2k}(A,B) &\;\ge\; \Tr\!\bigl((A^{1/(2k)}B)^{2k}\bigr) && \text{for all } k\ge 1 \quad (E_{1,2k}^{\mathrm{Herm}}). \label{eq:E12kHerm}
+  \end{align}
+
+  \item \textbf{Sharp Odd-$m$ Failure ($d=2$).} For odd $m=3$, the indefinite-Hermitian strengthening $E_{3,3}^{\mathrm{Herm}}$ is \emph{false} already in dimension $d=2$, even when $\Tr(B^3)>0$: taking $A=\diag(1,4)\succ 0$ and the real symmetric indefinite matrix $B=\bigl(\begin{smallmatrix}2&1\\1&-1\end{smallmatrix}\bigr)$, one has $\Tr(B^3)=10>0$ and
+  \begin{equation}\label{eq:cex-odd}
+    10\bigl(A_{3,3}(A,B) - \Tr((AB)^3)\bigr) \;=\; -27 \;<\; 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For any function $P:\R^4\to\R$, set $T(P) := \sum_{i,j,k,\ell=1}^d B_{ij}B_{jk}B_{k\ell}B_{\ell i}\, P(a_i,a_j,a_k,a_\ell)$. Cyclic relabeling $(i,j,k,\ell)\mapsto (j,k,\ell,i)$ leaves the product $B_{ij}B_{jk}B_{k\ell}B_{\ell i}$ unchanged, so $T(P\circ \rho)=T(P)$ for every cyclic rotation $\rho\in C_4\subset D_4$. For the reversal $\tau(x,y,z,w)=(x,w,z,y)$, Hermiticity $B=B^*$ gives
+\[
+  \overline{T(P)} \;=\; \sum_{i,j,k,\ell} \overline{B_{ij}}\,\overline{B_{jk}}\,\overline{B_{k\ell}}\,\overline{B_{\ell i}}\, P(a_i,a_j,a_k,a_\ell)
+  \;=\; \sum_{i,j,k,\ell} B_{i\ell} B_{\ell k} B_{kj} B_{ji}\, P(a_i,a_j,a_k,a_\ell)
+  \;=\; T(P\circ \tau)
+\]
+upon swapping the dummy indices $j\leftrightarrow \ell$. Hence $\ReOp T(P\circ \tau) = \ReOp \overline{T(P)} = \ReOp T(P)$. Combining the four rotations with $\tau$, every $\sigma\in D_4$ satisfies $\ReOp T(P\circ \sigma) = \ReOp T(P)$, and therefore $\ReOp T(\Dfour P) = 8 \ReOp T(P)$.
+
+Now take $P(x,y,z,w) = C\, x^r z^s F(x,y,z) F(x,w,z)$. Since $B_{k\ell} B_{\ell i} = \overline{B_{i\ell} B_{\ell k}}$ by Hermiticity and $F$ is real-valued, factoring the inner sums over $j$ and $\ell$ yields
+\begin{align*}
+  T(P) &= C \sum_{i,k=1}^d a_i^r a_k^s \Bigl(\sum_{j=1}^d B_{ij} B_{jk} F(a_i,a_j,a_k)\Bigr)
+           \Bigl(\sum_{\ell=1}^d B_{k\ell} B_{\ell i} F(a_i,a_\ell,a_k)\Bigr) \\
+       &= C \sum_{i,k=1}^d a_i^r a_k^s \Bigl(\sum_{j=1}^d B_{ij} B_{jk} F(a_i,a_j,a_k)\Bigr)
+           \overline{\Bigl(\sum_{\ell=1}^d B_{i\ell} B_{\ell k} F(a_i,a_\ell,a_k)\Bigr)} \\
+       &= C \sum_{i,k=1}^d a_i^r a_k^s \Bigl|\sum_{j=1}^d B_{ij} B_{jk} F(a_i,a_j,a_k)\Bigr|^2 \;\ge\; 0,
+\end{align*}
+which is real and non-negative because $C\ge 0$ and $a_i, a_k \ge 0$. Multiplying by $8$ gives \eqref{eq:wsos}. Finally, since $\Delta_{n,4}$ is real-valued and $D_4$-invariant, $T(\Delta_{n,4})$ is already real ($T(\Delta_{n,4})=\overline{T(\Delta_{n,4})}$), so $M\cdot T(\Delta_{n,4}) = \ReOp T(M\Delta_{n,4}) \ge 0$ implies $T(\Delta_{n,4})\ge 0$ for all $d\ge 1$.
+
+\emph{Part (b).} For $E_{n,2}^{\mathrm{Herm}}$, diagonalize $A=\diag(a_1^2,\dots,a_d^2)$ with $a_i\ge 0$. Using $B_{ij}B_{ji} = |B_{ij}|^2 \ge 0$,
+\[
+  (n+1)\bigl(A_{n,2}(A,B) - \Tr((A^{n/2}B)^2)\bigr)
+  \;=\; \sum_{i,j=1}^d |B_{ij}|^2 \Bigl(\sum_{r=0}^n a_i^{2r} a_j^{2(n-r)} - (n+1) a_i^n a_j^n\Bigr).
+\]
+Pairing $r$ with $n-r$ in the inner sum gives
+\[
+  2\Bigl(\sum_{r=0}^n a_i^{2r} a_j^{2(n-r)} - (n+1) a_i^n a_j^n\Bigr)
+  \;=\; \sum_{r=0}^n \bigl(a_i^r a_j^{n-r} - a_i^{n-r} a_j^r\bigr)^2 \;\ge\; 0,
+\]
+proving \eqref{eq:En2Herm} for all $n,d\ge 1$ and all Hermitian $B=B^*$.
+
+For $E_{1,2k}^{\mathrm{Herm}}$, write the spectral polar factorization of Hermitian $B$ as $B = |B|^{1/2} S |B|^{1/2}$, where $|B|=(B^2)^{1/2}\succeq 0$ and $S=\sgn(B)$ is Hermitian with operator norm $\|S\|_\infty \le 1$. Set $P := A^{1/(4k)}\succeq 0$ and $X := |B|^{1/2} P$. Then $H := PBP = X^* S X$ is Hermitian, so by cyclicity of trace and Schatten H\"older's inequality ($\|UVW\|_p \le \|U\|_{2p}\|V\|_\infty\|W\|_{2p}$ for $p=2k$; see \cite[Chapter~IV]{Bhatia1997}),
+\[
+  \|H\|_{2k} \;=\; \|X^* S X\|_{2k} \;\le\; \|X^*\|_{4k} \|S\|_\infty \|X\|_{4k} \;\le\; \|X\|_{4k}^2 \;=\; \|X^* X\|_{2k} \;=\; \|P|B|P\|_{2k}.
+\]
+Raising both sides to the $2k$-th power and applying the Araki--Lieb--Thirring inequality \cite{Araki1990},
+$\Tr\bigl((Y^{r/2} Z^r Y^{r/2})^q\bigr) \le \Tr\bigl((Y^{1/2} Z Y^{1/2})^{rq}\bigr)$,
+with $Y=A\succeq 0$, $Z=|B|^{2k}=B^{2k}\succeq 0$, $r=1/(2k)\in(0,1]$, and $q=2k$, we obtain
+\begin{align*}
+  \Tr\!\bigl((A^{1/(2k)}B)^{2k}\bigr) \;=\; \Tr(H^{2k}) \;=\; \|H\|_{2k}^{2k}
+  &\;\le\; \Tr\!\bigl((A^{1/(4k)}|B|A^{1/(4k)})^{2k}\bigr) \\
+  &\;\le\; \Tr(A B^{2k}) \;=\; A_{1,2k}(A,B).
+\end{align*}
+
+\emph{Part (c).} For $m=3, n=3$, the set $\mathcal{C}_{3,3}$ has cardinality $\binom{5}{2}=10$, consisting of $3$ permutations of $(3,0,0)$, $6$ permutations of $(2,1,0)$, and $1$ permutation of $(1,1,1)$. For real symmetric $B$, cyclicity and transposition give equal traces for all $6$ permutations of $(2,1,0)$, whence
+\[
+  10\bigl(A_{3,3}(A,B) - \Tr((AB)^3)\bigr)
+  \;=\; 3\Tr(A^3 B^3) + 6\Tr(A^2 B A B^2) - 9\Tr((AB)^3).
+\]
+For $A=\diag(1,4)$ and $B=\bigl(\begin{smallmatrix}2&1\\1&-1\end{smallmatrix}\bigr)$, direct matrix multiplication yields
+\[
+  B^2 = \begin{pmatrix}5 & 1\\ 1 & 2\end{pmatrix},\qquad
+  B^3 = \begin{pmatrix}11 & 4\\ 4 & -1\end{pmatrix},\qquad
+  AB = \begin{pmatrix}2 & 1\\ 4 & -4\end{pmatrix},\qquad
+  (AB)^3 = \begin{pmatrix}8 & 16\\ 64 & -88\end{pmatrix},
+\]
+so $\Tr(B^3)=10>0$, $\Tr(A^3 B^3) = 1\cdot 11 + 64(-1) = -53$, and $\Tr((AB)^3) = 8 - 88 = -80$. Likewise $A^2 B = \bigl(\begin{smallmatrix}2&1\\16&-16\end{smallmatrix}\bigr)$ and $A B^2 = \bigl(\begin{smallmatrix}5&1\\4&8\end{smallmatrix}\bigr)$ give $\Tr(A^2 B A B^2) = 10 + 4 + 16 - 128 = -98$. Therefore
+\[
+  10\bigl(A_{3,3}(A,B) - \Tr((AB)^3)\bigr) \;=\; 3(-53) + 6(-98) - 9(-80) \;=\; -159 - 588 + 720 \;=\; -27 \;<\; 0. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Extension from Integer Polynomials to All Real/Complex Matrices]\label{rem:Z-to-C}
+In Theorem~\ref{thm:even-odd}(a), once a polynomial identity $M\,\Delta_{n,4}(x,y,z,w) = \sum_{t=1}^K \Dfour[C_t x^{r_t} z^{s_t} F_t(x,y,z) F_t(x,w,z)]$ is certified in the integer polynomial ring $\Z[x,y,z,w]$ with $M>0$ and $C_t \ge 0$, it automatically holds identically in $\R[x,y,z,w]$ (via the canonical ring homomorphism $\Z\hookrightarrow\R$). Therefore \eqref{eq:wsos} applies directly to \emph{arbitrary} real eigenvalues $a_i\ge 0$ and \emph{arbitrary} complex Hermitian matrices $B=B^*\in M_d(\C)$ without any approximation argument. In our Lean~4 formalization (Section~\ref{sec:cert}), both the exact $\Z[x,y,z,w]$ polynomial identity and the all-dimension matrix trace inequality over $\Z_{\ge 0}$ eigenvalues and $\Z[i]$-Hermitian matrices are kernel-checked.
+\end{remark}
+
+\FloatBarrier
+\section{All-Dimension Resolutions of \texorpdfstring{$E_{1,4}^{\mathrm{Herm}}$--$E_{4,4}^{\mathrm{Herm}}$}{E\_\{1,4\}--E\_\{4,4\}} and Open Quantum Problem~40}\label{sec:m4}
+
+\subsection{Block-Symmetry and Newton-Boundary Facial Reduction}\label{subsec:facial}
+
+To express $\Delta_{n,4}(x,y,z,w)$ in the Weighted Matrix-Trace SOS cone of Theorem~\ref{thm:even-odd}(a), observe that for fixed opposite-vertex weight $(r,s)\in\{(0,0),(1,1)\}$, any positive semidefinite Gram matrix $G \succeq 0$ on a basis $\{b_1(x,y,z),\dots,b_q(x,y,z)\}$ of homogeneous polynomials of degree $D = \frac{np - r - s}{2}$ produces the trace-SOS polynomial
+\begin{equation}\label{eq:gram-block}
+  \Dfour\!\Bigl[x^r z^s\, b(x,y,z)^\top G\, b(x,w,z)\Bigr]
+  \;=\; \sum_{u=1}^q \lambda_u\, \Dfour\!\bigl[x^r z^s F_u(x,y,z) F_u(x,w,z)\bigr],
+\end{equation}
+where $G = L \diag(D_1,\dots,D_q) L^\top$ is the exact rational $LDL^\top$ factorization of $G$ with $D_u > 0$. Three structural symmetries block-diagonalize the Gram search and guarantee \emph{strict interiority} ($\lambda_{\min}(G) > 0$) so that numerical SDP solutions round cleanly to exact $\Q$-certificates:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Diagonal vanishing ($x=y=z=w$).} Since $\Delta_{n,4}(1,1,1,1)=0$, every basis polynomial $F(x,y,z)$ must vanish on the diagonal $x=y=z$, i.e., $F(1,1,1)=0$.
+  \item \textbf{Involution and $y$-parity symmetry.} Both the reflection $(x,z)\leftrightarrow(z,x)$ (symmetric \texttt{S} vs.\ antisymmetric \texttt{A} in $x\leftrightarrow z$) and sign-flip $y\mapsto -y$ (since $\Delta_{n,4}(x,y,z,w)$ is even in $y$ and $w$ for $p\in\{2,4\}$: even $y$-degree \texttt{b0} vs.\ odd $y$-degree \texttt{b1}) commute with \eqref{eq:gram-block}. Thus each weight $(r,s)\in\{(0,0),(1,1)\}$ splits into at most $4$ decoupled blocks: \texttt{b0S}, \texttt{b0A}, \texttt{b1S}, \texttt{b1A}.
+  \item \textbf{Newton-boundary facial reduction.} Along the coordinate edges where $x=0$ or $z=0$ or $y=0$, $\Delta_{n,4}$ vanishes to specific orders; any monomial in $b(x,y,z)$ whose square would produce a monomial outside the Newton polytope of $\Delta_{n,4}$ (or on an exposed face where $\Delta_{n,4}$ vanishes identically, such as $y$-degree $1$ or $y^2$ without $xz$ for $E_{3,4}$, and odd-$y$ boundary monomials $y^3, x^3 y, z^3 y$ for $E_{4,4}$) is forced to have zero Gram weight and must be pruned from the basis. After pruning these exposed-face dead monomials, the affine slice intersects the \emph{strict interior} of the PSD cone!
+\end{enumerate}
+
+\subsection{Main Resolution Theorem and OQP \#40 Corollary}\label{subsec:thm-m4}
+
+\begin{theorem}[All-Dimension Resolution of $E_{1,4}^{\mathrm{Herm}}, E_{2,4}^{\mathrm{Herm}}, E_{3,4}^{\mathrm{Herm}}, E_{4,4}^{\mathrm{Herm}}$]\label{thm:m4}
+For every dimension $d\ge 1$, every positive semidefinite matrix $A\succeq 0$, every (possibly indefinite) Hermitian matrix $B=B^*\in M_d(\C)$, and every $n\in\{1,2,3,4\}$,
+\begin{equation}\label{eq:thm-m4}
+  A_{n,4}(A,B) \;\ge\; \Tr\!\bigl((A^{n/4} B)^4\bigr).
+\end{equation}
+Specifically, with $A=\diag(a_i^p)$ ($p=4$ for $n\in\{1,3\}$ and $p=2$ for $n\in\{2,4\}$), each polynomial $\Delta_{n,4}(x,y,z,w)$ admits an exact rational Weighted Matrix-Trace SOS decomposition
+\begin{equation}\label{eq:exact-Q-decomp}
+  \Delta_{n,4}(x,y,z,w) \;=\; \frac{1}{L_n} \sum_{b=1}^{B_n} \Dfour\!\Bigl[x^{r_b} z^{s_b}\, \mathbf{v}_b(x,y,z)^\top (L_n G_b)\, \mathbf{v}_b(x,w,z)\Bigr],
+\end{equation}
+where every $L_n G_b$ is a symmetric integer matrix whose exact rational $LDL^\top$ pivots are strictly positive ($G_b \succ 0$), summarized in Table~\ref{tab:certs}.
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Exact-$\Q$ strictly positive-definite Weighted Trace-SOS certificates for $E_{1,4}^{\mathrm{Herm}}, E_{2,4}^{\mathrm{Herm}}, E_{3,4}^{\mathrm{Herm}}, E_{4,4}^{\mathrm{Herm}}$. Every block has strictly positive exact $LDL^\top$ pivots and strict minimum eigenvalue $\lambda_{\min}(G_b)>10^{-3}$.}
+\label{tab:certs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Theorem} & $\deg \Delta_{n,4}$ & \textbf{Denom.\ $L_n$} & \textbf{Blocks $B_n$} & \textbf{Block Sizes} & \textbf{Total Sq.} & $\min_b \lambda_{\min}(G_b)$ \\
+\midrule
+$E_{1,4}^{\mathrm{Herm}}$ & $4$ ($p=4$) & $32$ & $4$ & $[2,1,1,1]$ & $5$ & $3.125\times 10^{-2}$ \\
+$E_{2,4}^{\mathrm{Herm}}$ & $4$ ($p=2$) & $32$ & $4$ & $[2,1,1,1]$ & $5$ & $3.125\times 10^{-2}$ \\
+$E_{3,4}^{\mathrm{Herm}}$ \textbf{(OPEN)} & $12$ ($p=4$) & $24576$ & $8$ & $[8,5,2,3,4,5,2,1]$ & $30$ & $1.015\times 10^{-3}$ \\
+$E_{4,4}^{\mathrm{Herm}}$ \textbf{(OPEN)} & $8$ ($p=2$) & $2048$ & $7$ & $[5,3,1,2,2,3,1]$ & $17$ & $2.182\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{corollary}[Unconditional All-Dimension Resolution of Open Quantum Problem~40 for $(3,4), (4,3), (4,4)$]\label{cor:oqp40}
+For every dimension $d\ge 1$ and all Hermitian $d\times d$ matrices $\alpha,\beta$,
+\begin{align}
+  A_{3,4}(e^\alpha, e^\beta) &\;\ge\; \Tr e^{3\alpha + 4\beta}, &
+  A_{4,3}(e^\alpha, e^\beta) &\;\ge\; \Tr e^{4\alpha + 3\beta}, &
+  A_{4,4}(e^\alpha, e^\beta) &\;\ge\; \Tr e^{4\alpha + 4\beta}.
+\end{align}
+In particular, $L_{n,m}$ holds in every dimension $d\ge 1$ for all $n+m\le 7$ except possibly $(n,m)=(3,3)$ ($d\ge 4$), as well as for the first $n+m=8$ case $(4,4)$ in every dimension $d\ge 1$ (including $d=3$, where $L_{4,4}$ was previously open).
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:m4} with $A=e^\alpha\succ 0$ and $B=e^\beta\succ 0$ (in particular $B=B^*$) to obtain $E_{3,4}$ and $E_{4,4}$ for all $d\ge 1$. By Araki--Lieb--Thirring and Lie--Trotter \cite[Lemma~2]{Hagele2026}, $E_{n,m}$ implies $L_{n,m}$, giving $L_{3,4}$ and $L_{4,4}$ in all dimensions $d\ge 1$. Finally, $L_{4,3}$ follows from $L_{3,4}$ via the letter-exchange symmetry $A_{4,3}(e^\alpha, e^\beta) = A_{3,4}(e^\beta, e^\alpha)$ \cite[Lemma~1]{Hagele2026}.
+\end{proof}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_gram_certificates.pdf}
+  \caption{(a) Eigenvalue spans $[\lambda_{\min}(G_b),\lambda_{\max}(G_b)]$ for all $23$ exact-$\Q$ Gram blocks across $E_{1,4}^{\mathrm{Herm}}, E_{2,4}^{\mathrm{Herm}}, E_{3,4}^{\mathrm{Herm}}, E_{4,4}^{\mathrm{Herm}}$; every block is strictly positive definite ($\lambda_{\min}>10^{-3}$). (b) Empirical validation over $600$ random indefinite Hermitian matrices $B=B^*$ across $d\in\{2,3,4,5,6\}$: $E_{3,4}^{\mathrm{Herm}}$ and $E_{4,4}^{\mathrm{Herm}}$ remain unconditionally non-negative, while odd-$m$ $E_{3,3}^{\mathrm{Herm}}$ frequently turns negative (explicit $2\times 2$ integer counterexample highlighted).}
+  \label{fig:gram}
+\end{figure}
+
+\subsection{Explicit Exact Rational Gram Certificates (\texorpdfstring{$E_{1,4}^{\mathrm{Herm}}$, $E_{2,4}^{\mathrm{Herm}}$, and $E_{4,4}^{\mathrm{Herm}}$}{E\_\{1,4\}, E\_\{2,4\}, and E\_\{4,4\}})}\label{subsec:explicit}
+
+To make Theorem~\ref{thm:m4} directly verifiable by hand (in addition to our machine-checked Lean~4 and exact-$\Q$ Python artifacts), we print in full the compact exact integer Gram matrices $L_n G_b$ for $E_{1,4}^{\mathrm{Herm}}$, $E_{2,4}^{\mathrm{Herm}}$, and the previously open $d\ge 3$ case $E_{4,4}^{\mathrm{Herm}}$; the $8$-block certificate for $E_{3,4}^{\mathrm{Herm}}$ ($L_3=24576$, block sizes $[8,5,2,3,4,5,2,1]$, global $\lambda_{\min}=1.015\times 10^{-3}$) is archived in full in \texttt{cert\_E34\_clean\_Q.json} and formally verified inside \texttt{HageleTraceSOS/Certificates.lean}.
+
+\paragraph{1. Exact Certificate for $E_{1,4}^{\mathrm{Herm}}$ and $E_{2,4}^{\mathrm{Herm}}$ ($L_1=L_2=32$).}
+Both cases share the same four small bases:
+\begin{align*}
+  \mathbf{v}_0^{(0,0)} &= \bigl(-x^2+2y^2-z^2,\; -x^2+2xz-z^2\bigr)^\top, &
+  \mathbf{v}_1^{(0,0)} &= \bigl(-x^2+z^2\bigr), \\
+  \mathbf{v}_2^{(0,0)} &= \bigl(-xy+yz\bigr), &
+  \mathbf{v}_3^{(1,1)} &= \bigl(-x+z\bigr).
+\end{align*}
+For $E_{1,4}^{\mathrm{Herm}}$ ($\Delta_{1,4} = x^4+y^4+z^4+w^4-4xyzw$):
+\[
+  32 G_0 = \begin{pmatrix} 2 & -2 \\ -2 & 5 \end{pmatrix} \;\;(\det = 6 > 0), \qquad
+  32 G_1 = (5), \qquad 32 G_2 = (8), \qquad 32 G_3 = (12).
+\]
+For $E_{2,4}^{\mathrm{Herm}}$ ($\Delta_{2,4} = h_2(x^2,y^2,z^2,w^2)-10xyzw$):
+\[
+  32 G_0 = \begin{pmatrix} 3 & -5 \\ -5 & 14 \end{pmatrix} \;\;(\det = 17 > 0), \qquad
+  32 G_1 = (1), \qquad 32 G_2 = (20), \qquad 32 G_3 = (36).
+\]
+By Sylvester's criterion every block is strictly positive definite, and expanding \eqref{eq:exact-Q-decomp} reproduces $\Delta_{1,4}$ and $\Delta_{2,4}$ identically.
+
+\paragraph{2. Exact Certificate for Open Case $E_{4,4}^{\mathrm{Herm}}$ ($L_4 = 2048$, 7 Strictly PD Blocks, 17 Squares).}
+For $\Delta_{4,4}(x,y,z,w) = h_4(x^2,y^2,z^2,w^2) - 35(xyzw)^2$, the seven decoupled bases and integer Gram matrices $2048\,G_b$ are:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Block 0} (weight $(0,0)$, \texttt{b0S}, $\lambda_{\min} = 2.182\times 10^{-3}$):
+  $\mathbf{v}_0 = \bigl(-2x^4+2x^2y^2+2y^2z^2-2z^4,\; -x^4+2y^4-z^4,\; -2x^4+2x^3z+2xz^3-2z^4,\; -x^4+2xy^2z-z^4,\; -x^4+2x^2z^2-z^4\bigr)^\top$,
+  \[
+    2048\,G_0 = \begin{pmatrix}
+      122 & 129 & -10 & -218 & -183 \\
+      129 & 292 & 0 & -328 & -350 \\
+      -10 & 0 & 64 & 42 & -98 \\
+      -218 & -328 & 42 & 516 & 432 \\
+      -183 & -350 & -98 & 432 & 704
+    \end{pmatrix}.
+  \]
+  \item \emph{Block 1} (weight $(0,0)$, \texttt{b0A}, $\lambda_{\min}=7.041\times 10^{-3}$):
+  $\mathbf{v}_1 = (-x^4+z^4,\; -x^2y^2+y^2z^2,\; -x^3z+xz^3)^\top$,
+  \[
+    2048\,G_1 = \begin{pmatrix} 140 & 416 & 0 \\ 416 & 1424 & 192 \\ 0 & 192 & 1184 \end{pmatrix}.
+  \]
+  \item \emph{Block 2} (weight $(0,0)$, \texttt{b1S}, $\lambda_{\min}=0.2422$): $\mathbf{v}_2 = \bigl(y(x+z)(y^2-xz)\bigr)$, $2048\,G_2 = (496)$.
+  \item \emph{Block 3} (weight $(0,0)$, \texttt{b1A}, $\lambda_{\min}=0.2018$): $\mathbf{v}_3 = (-xy^3+y^3z,\; -x^2yz+xyz^2)^\top$,
+  \[
+    2048\,G_3 = \begin{pmatrix} 1024 & 496 \\ 496 & 816 \end{pmatrix}.
+  \]
+  \item \emph{Block 4} (weight $(1,1)$, \texttt{b0S}, $\lambda_{\min}=7.8125\times 10^{-3}$): $\mathbf{v}_4 = (-2x^3+2xy^2+2y^2z-2z^3,\; -2x^3+2x^2z+2xz^2-2z^3)^\top$, $2048\,G_4 = \diag(16,16)$.
+  \item \emph{Block 5} (weight $(1,1)$, \texttt{b0A}, $\lambda_{\min}=1.144\times 10^{-2}$): $\mathbf{v}_5 = (-x^3+z^3,\; -xy^2+y^2z,\; -x^2z+xz^2)^\top$,
+  \[
+    2048\,G_5 = \begin{pmatrix} 80 & 448 & 48 \\ 448 & 4512 & 1392 \\ 48 & 1392 & 1152 \end{pmatrix}.
+  \]
+  \item \emph{Block 6} (weight $(1,1)$, \texttt{b1S}, $\lambda_{\min}=0.4141$): $\mathbf{v}_6 = \bigl(y(y^2-xz)\bigr)$, $2048\,G_6 = (848)$.
+\end{itemize}
+Every leading principal minor of all seven integer matrices is strictly positive:
+for $2048\,G_0$, $(122,\, 18983,\, 1185712,\, 59558404,\, 2314371920)$;
+for $2048\,G_1$, $(140,\, 26304,\, 25982976)$;
+for $2048\,G_2$, $(496)$;
+for $2048\,G_3$, $(1024,\, 589568)$;
+for $2048\,G_4$, $(16,\, 256)$;
+for $2048\,G_5$, $(80,\, 160256,\, 79073280)$;
+and for $2048\,G_6$, $(848)$.
+Moreover, expanding \eqref{eq:exact-Q-decomp} reproduces $\Delta_{4,4}(x,y,z,w)$ identically.
+
+\paragraph{3. Summary of Open Case $E_{3,4}^{\mathrm{Herm}}$ ($L_3 = 24576$, 8 Strictly PD Blocks, 30 Squares).}
+With $p=4$, $\Delta_{3,4}(x,y,z,w) = h_3(x^4,y^4,z^4,w^4) - 20(xyzw)^3$ has degree $12$. Dropping the exposed-face monomials of $y$-degree $1$ and boundary $y^2$ monomials ($x^4y^2, z^4y^2$) reduces the $(0,0)$ and $(1,1)$ bases to sizes $[8,5,2,3]$ and $[4,5,2,1]$ across the four symmetry sectors (\texttt{b0S, b0A, b1S, b1A}). Exact Douglas--Rachford interior-point rounding at common denominator $L_3 = 24576$ yields $8$ integer Gram matrices $24576\,G_b$ with minimum eigenvalues $\{1.015, 5.517, 4.609, 1.401, 4.190, 4.481, 4.063, 416.0\}\times 10^{-3}$, all strictly positive and verified in exact $\Q$ and in the Lean~4.36.0 kernel (Section~\ref{sec:cert}).
+
+\FloatBarrier
+\section{Odd \texorpdfstring{$m=3$}{m=3}: Schur-Slice Reduction, \texorpdfstring{$E_{1,3}$}{E\_\{1,3\}}, and the Aronszajn Complex-Extension Obstruction for \texorpdfstring{$E_{3,3}$}{E\_\{3,3\}}}\label{sec:m3}
+
+Because Theorem~\ref{thm:even-odd}(c) rules out any indefinite-Hermitian proof for odd $m=3$, an all-dimension proof of $E_{n,3}$ \emph{must} invoke $B\succeq 0$. The natural all-dimension mechanism that uses $B\succeq 0$ directly is the Schur product theorem.
+
+\begin{theorem}[Schur-Slice Reduction, $E_{1,3}$, and $E_{3,3}$ Obstruction]\label{thm:m3}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+  \item \textbf{Schur-Slice Reduction ($m=3$).} Let $A=\diag(a_1,\dots,a_d)\succeq 0$ and $B\succeq 0$. If a symmetric function $P:\R_{\ge 0}^3\to\R$ satisfies
+  \begin{equation}\label{eq:schur-slice}
+    P(x,y,z) \;=\; \sum_{\mathrm{cyc}} g(x,z)\, g(y,z)\, K_z(x,y),
+  \end{equation}
+  where for every fixed $z>0$, the kernel $(x,y)\mapsto K_z(x,y)$ is positive semidefinite on $(0,\infty)^2$. Then for every $d\ge 1$ and every $B\succeq 0$,
+  \begin{equation}\label{eq:schur-nonneg}
+    \sum_{i,j,k=1}^d B_{ij} B_{jk} B_{ki}\, P(a_i, a_j, a_k) \;\ge\; 0.
+  \end{equation}
+
+  \item \textbf{One-Line Proof of $E_{1,3}$ for All $d\ge 1$.} For all $u,v,w>0$,
+  \begin{equation}\label{eq:E13-id}
+    u^3 + v^3 + w^3 - 3uvw \;=\; \sum_{\mathrm{cyc}} \frac{(2u^2 - uw - w^2)(2v^2 - vw - w^2)}{u+v+w}.
+  \end{equation}
+  Since $K_w(u,v) = (u+v+w)^{-1} = \int_0^\infty e^{-t(u+v+w)}\,dt$ is positive semidefinite on $(0,\infty)^2$, Part~(a) yields $E_{1,3}$ unconditionally for all $d\ge 1$ and $A,B\succeq 0$.
+
+  \item \textbf{Exact Rational Kernel for $E_{3,3}$, Bochner $z\to 0^+$ Positivity, and Aronszajn Complex-Extension Obstruction.} Let $30\Delta_{3,3}(x,y,z) := 3(x^3+y^3+z^3+x^2y+xy^2+y^2z+yz^2+z^2x+zx^2 - 9xyz)$ (so $10(A_{3,3}-\Tr((AB)^3)) = \frac{1}{3}\sum_{i,j,k} B_{ij}B_{jk}B_{ki}\, 30\Delta_{3,3}(a_i,a_j,a_k)$). Then for all $x,y,z>0$,
+  \begin{equation}\label{eq:E33-id}
+    30\Delta_{3,3}(x,y,z) \;=\; \sum_{\mathrm{cyc}} (x-z)(y-z)\, Q_z^{\mathrm{d1\_5}}(x,y),
+  \end{equation}
+  where $Q_z^{\mathrm{d1\_5}}(x,y) := z\, Q_1^{\mathrm{d1\_5}}(x/z, y/z)$ and
+  \begin{equation}\label{eq:Q1-def}
+    Q_1^{\mathrm{d1\_5}}(x,y) \;:=\; \frac{3(4x+1)(4y+1)}{2x+2y+1} \;+\; \frac{12}{5}\,\frac{(x-y)^2 (x-1)(y-1)}{(x+y+1)(x+2y+2)(2x+y+2)}.
+  \end{equation}
+  Furthermore:
+  \begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+    \item \emph{Strict Bochner Positivity at $z\to 0^+$:} In logarithmic coordinates $x=e^u, y=e^v$, $t=u-v$, the scale-invariant limit kernel $(xy)^{-1/2} Q_0^{\mathrm{d1\_5}}(x,y) = f_0(u-v)$ has strictly positive Fourier transform
+    \begin{equation}\label{eq:bochner}
+      \widehat{f}_0(\omega) \;=\; \frac{9\pi}{5\cosh(\pi\omega)}\bigl(8 + 4\sqrt{2}\cos(\omega\ln 2)\bigr) \;\ge\; \frac{9\pi(8-4\sqrt{2})}{5\cosh(\pi\omega)} \;>\; 0 \quad (\forall \omega\in\R),
+    \end{equation}
+    so $Q_0^{\mathrm{d1\_5}}(x,y)$ is strictly positive definite on $(0,\infty)^2$.
+    \item \emph{Aronszajn Complex-Extension Obstruction:} The Hermitian-analytic kernel $Q_1^{\mathrm{d1\_5}}(z,\bar w)$ is holomorphic in $z$ and anti-holomorphic in $w$ on $\Omega_1\times\Omega_1$, where $\Omega_1 := \{z\in\C : \ReOp(z) > -1/4\}$. At the real rational points $x_1 = -2499/10000$ and $x_2 = 3$ --- both lying strictly inside the open disk $D(2,9/4)\subset \Omega_1$ --- the $2\times 2$ principal minor satisfies
+    \begin{equation}\label{eq:aron-neg}
+      \det \begin{pmatrix} Q_1^{\mathrm{d1\_5}}(x_1,x_1) & Q_1^{\mathrm{d1\_5}}(x_1,x_2) \\ Q_1^{\mathrm{d1\_5}}(x_2,x_1) & Q_1^{\mathrm{d1\_5}}(x_2,x_2) \end{pmatrix} \;<\; 0.
+    \end{equation}
+    Consequently, $Q_1^{\mathrm{d1\_5}}(z,\bar w)$ is \emph{not} positive semidefinite on any open neighborhood of $z=2$ (and in particular not on the right half-plane $\C_+ = \{\ReOp(z)>0\}$): no Hardy-space, Pick/Nevanlinna, or Laplace-Stieltjes analytic kernel representation on $\C_+$ can certify $Q_1^{\mathrm{d1\_5}} \succeq 0$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} By continuity it suffices to assume $a_i>0$. By cyclic symmetry of $B_{ij}B_{jk}B_{ki}$ and Hermiticity $B_{ki} = \overline{B_{ik}}$,
+\[
+  \sum_{i,j,k=1}^d B_{ij}B_{jk}B_{ki}\, P(a_i,a_j,a_k)
+  \;=\; 3 \sum_{k=1}^d \sum_{i,j=1}^d \overline{v_i^{(k)}}\, \bigl(B_{ij} K_{a_k}(a_i,a_j)\bigr)\, v_j^{(k)},
+\]
+where $v_i^{(k)} := B_{ik} g(a_i,a_k)$. For each fixed $k$, both $B\succeq 0$ and the Gram matrix $\bigl[K_{a_k}(a_i,a_j)\bigr]_{i,j=1}^d\succeq 0$ are positive semidefinite, so their Hadamard product $B \circ K_{a_k}$ is positive semidefinite by the Schur product theorem. Hence $(v^{(k)})^*(B\circ K_{a_k}) v^{(k)} \ge 0$ for every $k$.
+
+\emph{Part (b).} Clearing the symmetric denominator $u+v+w$ reduces \eqref{eq:E13-id} to the polynomial identity $(u+v+w)(u^3+v^3+w^3-3uvw) = \sum_{\mathrm{cyc}} (2u^2-uw-w^2)(2v^2-vw-w^2)$, verified directly (and kernel-checked in Lean~4 as \texttt{hagele\_E13\_cauchy\_identity}). Applying Part~(a) with $u=a_i^{1/3}$ and $K_w(u,v)=(u+v+w)^{-1}$ proves $E_{1,3}$ for all $d\ge 1$.
+
+\emph{Part (c).} Set $d_1:=2x+2y+z$, $d_2:=2y+2z+x$, $d_3:=2z+2x+y$. Direct polynomial expansion (kernel-checked in Lean~4 as \texttt{hagele\_E33\_rational\_identity}) gives
+\[
+  30\Delta_{3,3}(x,y,z)\, d_1 d_2 d_3
+  \;=\; \sum_{\mathrm{cyc}} 3(4x+z)(x-z)(4y+z)(y-z)\, d_2 d_3 \;+\; 12(x-y)^2(y-z)^2(z-x)^2.
+\]
+Since $d_1+d_2+d_3 = 5(x+y+z)$, we have $\frac{12}{d_1 d_2 d_3} = \frac{12}{5}\sum_{\mathrm{cyc}} \frac{1}{(x+y+z)d_2 d_3}$. Distributing the symmetric numerator $(x-y)^2(y-z)^2(z-x)^2 = (x-z)(y-z)\cdot (x-y)^2(x-z)(y-z)$ into the cyclic sum yields \eqref{eq:E33-id}--\eqref{eq:Q1-def}.
+
+For \emph{(i)}, letting $z\to 0^+$ in $Q_z^{\mathrm{d1\_5}}(x,y)$ gives
+\[
+  Q_0^{\mathrm{d1\_5}}(x,y) \;=\; \frac{24xy}{x+y} + \frac{12}{5}\,\frac{xy(x-y)^2}{(x+y)(x+2y)(2x+y)}.
+\]
+Setting $r=x/y=e^t$ and applying exact partial fractions,
+\[
+  \frac{(r-1)^2}{(r+1)(r+2)(2r+1)} \;=\; -\frac{4}{r+1} + \frac{3}{r+2} + \frac{3}{2r+1},
+\]
+whence
+\[
+  f_0(t) \;=\; \frac{Q_0^{\mathrm{d1\_5}}(e^t, 1)}{e^{t/2}} \;=\; \frac{9}{5}\, e^{t/2}\!\left(\frac{8}{e^t+1} + \frac{4}{e^t+2} + \frac{4}{2e^t+1}\right).
+\]
+Using the standard residue integral $\int_{-\infty}^\infty \frac{e^{t/2}}{e^t+1} e^{-i\omega t}\,dt = \frac{\pi}{\cosh(\pi\omega)}$ and substituting $e^t = 2e^s$ (resp.\ $2e^t = e^s$) in the second (resp.\ third) term gives
+\[
+  \widehat{f}_0(\omega) \;=\; \frac{9\pi}{5\cosh(\pi\omega)}\Bigl(8 + \frac{4}{\sqrt{2}}(e^{-i\omega\ln 2} + e^{i\omega\ln 2})\Bigr)
+  \;=\; \frac{9\pi}{5\cosh(\pi\omega)}\bigl(8 + 4\sqrt{2}\cos(\omega\ln 2)\bigr).
+\]
+Since $8 - 4\sqrt{2} = 4(2-\sqrt{2}) > 2.343 > 0$, $\widehat{f}_0(\omega)>0$ for all $\omega\in\R$, so Bochner's theorem implies that $(x,y)\mapsto Q_0^{\mathrm{d1\_5}}(x,y) = \sqrt{xy}\, f_0(\ln x - \ln y)$ is strictly positive definite on $(0,\infty)^2$.
+
+For \emph{(ii)}, if $z,w\in\Omega_1 = \{\ReOp(\zeta)>-1/4\}$, then every denominator of $Q_1^{\mathrm{d1\_5}}(z,\bar w)$ has strictly positive real part: $\ReOp(2z+2\bar w+1)>0$, $\ReOp(z+\bar w+1)>1/2$, and $\ReOp(z+2\bar w+2), \ReOp(2z+\bar w+2) > 5/4$. Thus $Q_1^{\mathrm{d1\_5}}(z,\bar w)$ is holomorphic in $z$ and anti-holomorphic in $w$ on $\Omega_1\times\Omega_1$. In particular, on the open disk $D(2,9/4)\subset \Omega_1$, it admits a convergent double power series
+\[
+  Q_1^{\mathrm{d1\_5}}(z,\bar w) \;=\; \sum_{p,q=0}^\infty c_{pq}\, (z-2)^p \overline{(w-2)}^q
+\]
+converging absolutely for all $z,w\in D(2,9/4)$. Suppose for contradiction that $Q_1^{\mathrm{d1\_5}}(z,\bar w)$ were positive semidefinite on some open disk $D(2,\varepsilon)$ ($\varepsilon>0$). By Aronszajn's reproducing kernel Hilbert space theorem \cite{Aronszajn1950}, there exists a Hilbert space $\mathcal{H}$ of holomorphic functions on $D(2,\varepsilon)$ with reproducing kernel $k_w(z) = Q_1^{\mathrm{d1\_5}}(z,\bar w)$. Differentiating the reproducing identity $f(w) = \langle f, k_w\rangle_{\mathcal{H}}$ via Cauchy's integral formula on a circle inside $D(2,\varepsilon)$ yields $c_{pq} = \frac{1}{p!q!}\langle \partial_{\bar w}^q k_2, \partial_{\bar w}^p k_2\rangle_{\mathcal{H}}$, so the infinite Taylor matrix $[c_{pq}]_{p,q\ge 0}$ is positive semidefinite. By absolute convergence on $D(2,9/4)$, for \emph{any} finite set $z_1,\dots,z_m\in D(2,9/4)$ and $u_1,\dots,u_m\in\C$,
+\[
+  \sum_{i,j=1}^m u_i \overline{u_j}\, Q_1^{\mathrm{d1\_5}}(z_i,\overline{z_j})
+  \;=\; \lim_{N\to\infty} \sum_{p,q=0}^N c_{pq} \Bigl(\sum_{i=1}^m u_i (z_i-2)^p\Bigr)\overline{\Bigl(\sum_{j=1}^m u_j (z_j-2)^q\Bigr)} \;\ge\; 0.
+\]
+However, $x_1=-2499/10000$ and $x_2=3$ satisfy $|x_1-2|=2.2499 < 9/4$ and $|x_2-2|=1 < 9/4$, so both lie in $D(2,9/4)$, whereas exact rational evaluation (kernel-checked in Lean~4 as \texttt{aronszajn\_negative\_minor\_Q1}) gives \eqref{eq:aron-neg}, a contradiction.
+\end{proof}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_m3_obstruction.pdf}
+  \caption{(a) Exact $z\to 0^+$ Bochner spectral density $\widehat{f}_0(\omega)$ for $Q_z^{\mathrm{d1\_5}}$, strictly bounded below by $\frac{9\pi(8-4\sqrt{2})}{5\cosh(\pi\omega)}>0$. (b) Principal $2\times 2$ minor $\det[Q_1^{\mathrm{d1\_5}}(x_i,x_j)]_{i,j=1}^2$ along $x_1\in[-0.25,0.08]$ at $x_2=3$, crossing zero near $x_1\approx -0.245$ and becoming strictly negative at the certified rational witness $x_1=-2499/10000\in D(2,9/4)$, establishing the Aronszajn complex-extension obstruction.}
+  \label{fig:m3}
+\end{figure}
+
+\begin{remark}[Real-Line Positivity vs.\ Complex-Plane Obstruction for $E_{3,3}$]
+Although Theorem~\ref{thm:m3}(c)(ii) rules out any complex right-half-plane RKHS proof for $Q_1^{\mathrm{d1\_5}}$, numerical discretizations on the \emph{real} half-line $(0,\infty)$ indicate that $Q_1^{\mathrm{d1\_5}}(x,y)$ is strictly positive definite on $[0,\infty)^2$: writing $Q_1^{\mathrm{d1\_5}} = T_0 + \Delta$ with $T_0$ the strictly PD $z\to 0^+$ convolution operator (Theorem~\ref{thm:m3}(c)(i)), the perturbation $\Delta$ is Hilbert--Schmidt on $L^2(\R_+)$ ($\|\Delta\|_{\mathrm{HS}}\approx 0.3407$) and $T_0^{-1/2}\Delta T_0^{-1/2}$ has numerical minimum eigenvalue $\lambda_{\min}\approx -0.1279 > -1$. Proving $I + T_0^{-1/2}\Delta T_0^{-1/2}\succeq 0$ on the real half-line (without complex extension to $\C_+$) would immediately close $E_{3,3}$ and $L_{3,3}$ for all $d\ge 4$ via Theorem~\ref{thm:m3}(a).
+\end{remark}
+
+\FloatBarrier
+\section{Dual Zero-Float Exact-\texorpdfstring{$\Q$}{Q} and \texttt{Init}-Only Lean~4.36.0 Certification}\label{sec:cert}
+
+All algebraic claims and all-dimension trace inequalities in this paper are independently verified at two complementary levels, with \emph{zero} floating-point arithmetic in the trusted verification chain:
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{AST-Audited Pure-Stdlib Exact-$\Q$ Python Verifier (\texttt{verify\_zero\_float.py}).} Using only Python's standard library (\texttt{ast}, \texttt{fractions}, \texttt{json}, \texttt{os}), the script first runs a self-audit on its own abstract syntax tree confirming zero floating-point literals and zero third-party imports (\texttt{numpy}, \texttt{scipy}, \texttt{sympy}). It then verifies: (i) exact polynomial identity $\text{diff}\equiv 0$ and exact rational $LDL^\top$ positivity ($D_u>0$ for all $5+5+30+17=57$ pivots across all $23$ blocks) for all four certificates \texttt{cert\_E\{1,2,3,4\}4\_clean\_Q.json}; (ii) exact $\Q[i]$ indefinite-Hermitian matrix trace identity checks on $d=2,3,4$; and (iii) exact-$\Q$ verification of \eqref{eq:E13-id}, \eqref{eq:E33-id}, \eqref{eq:aron-neg}, and \eqref{eq:cex-odd}.
+  \item \textbf{Standalone \texttt{Init}-Only Lean~4.36.0 Formalization (\texttt{HageleTraceSOS}).} Compiled with \texttt{-DwarningAsError=true} and zero external dependencies (not even \texttt{Mathlib}), our Lean~4.36.0 library builds Gaussian-integer matrices \texttt{CInt}, proves dihedral $D_4$ invariance and the Weighted Matrix-Trace SOS theorem for arbitrary dimension \texttt{d : Nat} (\texttt{Core.lean}), certifies symmetric integer Gram matrices directly via integer Cholesky plus strictly diagonally dominant remainders $S^2(L_n G_b) = R_b^\top R_b + E_b$ with $S\le 16$ (\texttt{GramBlock.lean}), and kernel-checks all $23$ blocks across all four theorems (\texttt{CertE14.lean}--\texttt{CertE44.lean}) via modular \texttt{rfl} and \texttt{decide} reduction (no \texttt{native\_decide}). Every main theorem in Table~\ref{tab:lean} is audited by \texttt{AuditAxioms.lean} with \texttt{0 sorryAx} and \texttt{0 Lean.ofReduceBool}, relying solely on Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); in particular, \texttt{weighted\_trace\_sos\_nonneg} and \texttt{hagele\_En2\_herm\_all\_dim} use only \texttt{[propext, Quot.sound]} and \texttt{aronszajn\_negative\_minor\_Q1} is axiom-free.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Paper-to-Lean~4.36.0 theorem correspondence (\texttt{HageleTraceSOS}, \texttt{Init}-only, \texttt{-DwarningAsError=true}).}
+\label{tab:lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Theorem Name} & \textbf{Module} \\
+\midrule
+Theorem~\ref{thm:even-odd}(a) (Weighted SOS \& Gram Blocks) & \texttt{weighted\_trace\_sos\_nonneg}, \texttt{trace4\_gramBlockPoly\_nonneg} & \texttt{Core.lean}, \texttt{GramBlock.lean} \\
+Theorem~\ref{thm:even-odd}(b) ($E_{n,2}^{\mathrm{Herm}}$, all $n,d$) & \texttt{hagele\_En2\_herm\_all\_dim} & \texttt{OddMAndObstructions.lean} \\
+Theorem~\ref{thm:even-odd}(c) ($d=2$ odd-$m$ cex) & \texttt{odd\_m\_hermitian\_counterexample\_d2} & \texttt{OddMAndObstructions.lean} \\
+Theorem~\ref{thm:m4} ($E_{1,4}^{\mathrm{Herm}}, E_{2,4}^{\mathrm{Herm}}$) & \texttt{hagele\_E14\_herm\_all\_dim}, \texttt{hagele\_E24\_herm\_all\_dim} & \texttt{CertE14.lean}, \texttt{CertE24.lean} \\
+Theorem~\ref{thm:m4} ($E_{3,4}^{\mathrm{Herm}}, E_{4,4}^{\mathrm{Herm}}$, OPEN) & \texttt{hagele\_E34\_herm\_all\_dim}, \texttt{hagele\_E44\_herm\_all\_dim} & \texttt{CertE34.lean}, \texttt{CertE44.lean} \\
+Theorem~\ref{thm:m3}(b) ($E_{1,3}$ identity) & \texttt{hagele\_E13\_cauchy\_identity} & \texttt{OddMAndObstructions.lean} \\
+Theorem~\ref{thm:m3}(c) ($E_{3,3}$ identity) & \texttt{hagele\_E33\_rational\_identity} & \texttt{OddMAndObstructions.lean} \\
+Theorem~\ref{thm:m3}(c)(ii) (Aronszajn minor) & \texttt{aronszajn\_negative\_minor\_Q1} & \texttt{OddMAndObstructions.lean} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Open Problems and Future Directions}\label{sec:open}
+
+Our results immediately suggest three concrete next milestones for Open Quantum Problem~40:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Closing $E_{3,3}$ and $L_{3,3}$ for $d\ge 4$ via Real-Line Mellin--Hilbert--Schmidt Positivity.} Because Theorem~\ref{thm:m3}(c)(ii) proves that $Q_1^{\mathrm{d1\_5}}$ cannot be certified by complex right-half-plane methods, a real-variable spectral proof of $I + T_0^{-1/2}\Delta T_0^{-1/2}\succeq 0$ on $L^2(\R_+)$ (for instance via a finite-rank Laguerre/Mellin projection plus an explicit Hilbert--Schmidt tail bound strictly below $1 - 0.128$) would completely resolve $(3,3)$ in every dimension $d\ge 1$, closing \emph{all} cases $n+m\le 7$ in all dimensions.
+  \item \textbf{Higher $n$ at $m=4$ ($E_{5,4}^{\mathrm{Herm}}$, $E_{6,4}^{\mathrm{Herm}}$).} Preliminary numerical Douglas--Rachford experiments indicate that $\Delta_{6,4}$ (degree $12$ at $p=2$) also lies in the Weighted Matrix-Trace SOS cone with residual $\sim 10^{-6}$ after Newton-boundary pruning. Extracting exact-$\Q$ interior certificates for $E_{5,4}^{\mathrm{Herm}}$ and $E_{6,4}^{\mathrm{Herm}}$ would resolve $L_{5,4}, L_{4,5}, L_{6,4}, L_{4,6}$ in all dimensions $d\ge 1$.
+  \item \textbf{Higher Even $m = 2k \ge 6$.} The opposite-vertex factorization in Theorem~\ref{thm:even-odd}(a) generalizes directly to $2k$-cycles by grouping opposite vertices $(i_1, i_{k+1})$ and summing over the two half-paths of length $k$:
+  \[
+    \sum_{i_1, i_{k+1}} a_{i_1}^r a_{i_{k+1}}^s \Bigl|\sum_{i_2,\dots,i_k} B_{i_1 i_2}\cdots B_{i_k i_{k+1}} F(a_{i_1},\dots,a_{i_{k+1}})\Bigr|^2 \;\ge\; 0
+  \]
+  for every indefinite Hermitian $B=B^*$ and every $d\ge 1$. Investigating whether $E_{n,2k}^{\mathrm{Herm}}$ holds for all $n,k\ge 1$ (including $E_{3,6}^{\mathrm{Herm}}$ and $E_{6,6}^{\mathrm{Herm}}$) is a compelling structural conjecture.
+\end{enumerate}
+
+\paragraph{Artifact Availability.}
+All source code, the exact-$\Q$ certificate files (\texttt{cert\_E14\_clean\_Q.json} through \texttt{cert\_E44\_clean\_Q.json}), the AST-audited zero-float verifier (\texttt{verify\_zero\_float.py}), and the standalone Lean~4.36.0 project (\texttt{HageleTraceSOS}) are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/hagele-bmv-trace-sos}.
+
+\FloatBarrier
+\begin{thebibliography}{15}
+
+\bibitem{Araki1990}
+H.~Araki, \emph{On an inequality of Lieb and Thirring}, Lett.\ Math.\ Phys.\ \textbf{19} (1990), 167--170.
+
+\bibitem{Aronszajn1950}
+N.~Aronszajn, \emph{Theory of reproducing kernels}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{68} (1950), 337--404.
+
+\bibitem{BMV1975}
+D.~Bessis, P.~Moussa, and M.~Villani, \emph{Monotonic converging variational approximations to the functional integrals in quantum statistical mechanics}, J.\ Math.\ Phys.\ \textbf{16} (1975), 2318--2325.
+
+\bibitem{Bhatia1997}
+R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics, vol.~169, Springer, New York, 1997.
+
+\bibitem{ChaLee2026}
+M.~Cha and H.~Lee, \emph{Counterexamples to the upper bound of the refined Bessis--Moussa--Villani conjecture}, preprint, \texttt{arXiv:2603.19927} (2026).
+
+\bibitem{Dinh2026}
+T.-H.~Dinh, \emph{On the refined Bessis--Moussa--Villani conjecture}, preprint, \texttt{arXiv:2605.17782} (2026).
+
+\bibitem{Golden1965}
+S.~Golden, \emph{Lower bounds for the Helmholtz function}, Phys.\ Rev.\ \textbf{137} (1965), B1127--B1128.
+
+\bibitem{Hagele2007}
+D.~H\"agele, \emph{Proof of the cases $p\le 7$ of the Lieb--Seiringer formulation of the Bessis--Moussa--Villani conjecture}, J.\ Stat.\ Phys.\ \textbf{127} (2007), 1167--1171.
+
+\bibitem{Hagele2026}
+D.~H\"agele, \emph{On the lower bound of the refined Bessis--Moussa--Villani conjecture: proof of the cases $S_{6,3}$ and $S_{7,3}$ for $3\times 3$ matrices}, preprint, \texttt{arXiv:2611.00129v1} (29 Oct 2026).
+
+\bibitem{Hillar2007}
+C.~J.~Hillar, \emph{Advances on the Bessis--Moussa--Villani trace conjecture}, Linear Algebra Appl.\ \textbf{426} (2007), 130--142.
+
+\bibitem{KlepSchweighofer2008}
+I.~Klep and M.~Schweighofer, \emph{Sums of Hermitian squares and the BMV conjecture}, J.\ Stat.\ Phys.\ \textbf{133} (2008), 739--760.
+
+\bibitem{LiebSeiringer2004}
+E.~H.~Lieb and R.~Seiringer, \emph{Equivalent forms of the Bessis--Moussa--Villani conjecture}, J.\ Stat.\ Phys.\ \textbf{115} (2004), 185--190.
+
+\bibitem{LiebThirring1976}
+E.~H.~Lieb and W.~E.~Thirring, \emph{Inequalities for the moments of the eigenvalues of the Schr\"odinger Hamiltonian and their relation to Sobolev inequalities}, in \emph{Studies in Mathematical Physics}, Princeton Univ.\ Press, 1976, pp.~269--303.
+
+\bibitem{OQP40}
+Open Quantum Problems, \emph{Problem 40: Refinement of the Bessis--Moussa--Villani conjecture} (proposed by D.~H\"agele), \url{https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture}.
+
+\bibitem{Stahl2013}
+H.~R.~Stahl, \emph{Proof of the BMV conjecture}, Acta Math.\ \textbf{211} (2013), 255--290.
+
+\bibitem{Thompson1965}
+C.~J.~Thompson, \emph{Inequality with applications in statistical mechanics}, J.\ Math.\ Phys.\ \textbf{6} (1965), 1812--1813.
+
+\end{thebibliography}
+
+\end{document}

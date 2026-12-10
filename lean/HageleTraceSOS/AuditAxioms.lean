@@ -1,0 +1,13 @@
+import HageleTraceSOS
+
+#print axioms HageleTraceSOS.weighted_trace_sos_nonneg
+#print axioms HageleTraceSOS.master_trace4_ineq_from_sos
+#print axioms HageleTraceSOS.hagele_En2_herm_all_dim
+#print axioms HageleTraceSOS.hagele_E14_herm_all_dim
+#print axioms HageleTraceSOS.hagele_E24_herm_all_dim
+#print axioms HageleTraceSOS.hagele_E34_herm_all_dim
+#print axioms HageleTraceSOS.hagele_E44_herm_all_dim
+#print axioms HageleTraceSOS.hagele_E13_cauchy_identity
+#print axioms HageleTraceSOS.hagele_E33_rational_identity
+#print axioms HageleTraceSOS.aronszajn_negative_minor_Q1
+#print axioms HageleTraceSOS.odd_m_hermitian_counterexample_d2

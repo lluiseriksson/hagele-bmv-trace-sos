@@ -1,0 +1,76 @@
+{
+  "theorem": "E_{1,4}^{Herm}",
+  "common_denom": 32,
+  "blocks": [
+    {
+      "name": "w(0,0)b0S",
+      "weight": [
+        0,
+        0
+      ],
+      "size": 2,
+      "basis": [
+        "-x**2 + 2*y**2 - z**2",
+        "-x**2 + 2*x*z - z**2"
+      ],
+      "G_int_times_L": [
+        [
+          2,
+          -2
+        ],
+        [
+          -2,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "w(0,0)b0A",
+      "weight": [
+        0,
+        0
+      ],
+      "size": 1,
+      "basis": [
+        "-x**2 + z**2"
+      ],
+      "G_int_times_L": [
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "name": "w(0,0)b1A",
+      "weight": [
+        0,
+        0
+      ],
+      "size": 1,
+      "basis": [
+        "-x*y + y*z"
+      ],
+      "G_int_times_L": [
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "name": "w(1,1)b0A",
+      "weight": [
+        1,
+        1
+      ],
+      "size": 1,
+      "basis": [
+        "-x + z"
+      ],
+      "G_int_times_L": [
+        [
+          12
+        ]
+      ]
+    }
+  ]
+}
